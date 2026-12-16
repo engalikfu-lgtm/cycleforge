@@ -2,7 +2,7 @@
 
 # CycleForge
 
-[Watch the 45-second film](docs/cycleforge-promo-720p.mp4)
+**[Open it in your browser](https://engalikfu-lgtm.github.io/cycleforge/)** · [Download for Windows, Mac or Linux](https://github.com/engalikfu-lgtm/cycleforge/releases/latest) · [Watch the 45-second film](docs/cycleforge-promo-720p.mp4)
 
 An interactive thermodynamics lab in one web page. Eighteen cycles, live cutaway machines, and an equation solver where students write the cycle themselves.
 
@@ -47,6 +47,8 @@ There are 54 practice problems: for every cycle, one that asks for the results a
 npm install
 npm run build        # dist/index.html, dist/img and dist/cycleforge-offline.html
 npm test             # properties, cycles, exports, solver, practice problems, experiments
+npm run app          # the desktop app
+npm run pack         # installers for this system, in release/
 npm run test:ui      # every control on every cycle, in a real browser (needs Playwright and pdflatex)
 npm run crosscheck   # against CoolProp (needs the CoolProp Python package)
 ```

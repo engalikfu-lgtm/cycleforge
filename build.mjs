@@ -4,7 +4,7 @@ const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
 const logo = 'data:image/png;base64,' + fs.readFileSync('src/kfu.png').toString('base64');
 const html = fs.readFileSync('src/index.html', 'utf8').replace('/*CSS*/', () => fs.readFileSync('src/style.css', 'utf8')).replace('%KFU%', () => logo).replace('/*JS*/', () => js);
 fs.mkdirSync('dist', { recursive: true }); fs.writeFileSync('dist/index.html', html); console.log('dist/index.html', (html.length / 1024).toFixed(0), 'KB');
-fs.cpSync('img', 'dist/img', { recursive: true });
+fs.cpSync('img', 'dist/img', { recursive: true }); fs.copyFileSync('logo/cycleforge-logo.png', 'dist/logo.png');
 // the same app as one offline file, with the machine pictures inside
 const pics = Object.fromEntries(fs.readdirSync('img').map((f) => [f.replace('.webp', ''), 'data:image/webp;base64,' + fs.readFileSync('img/' + f).toString('base64')]));
 const K = 'node_modules/katex/dist/', css = fs.readFileSync(K + 'katex.min.css', 'utf8').replace(/src:url\(fonts\/([^)]+\.woff2)\)[^;}]*/g, (m, f) => `src:url(data:font/woff2;base64,${fs.readFileSync(K + 'fonts/' + f).toString('base64')})`);

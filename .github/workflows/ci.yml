@@ -1,15 +1,12 @@
-# The website deploys only when this is run by hand (Actions tab), after Pages is set to "GitHub Actions".
-name: Test
+name: Test and deploy website
 on:
-  push:
-    branches: [main]
+  push: { branches: [main] }
   pull_request:
   workflow_dispatch:
+permissions: { contents: read }
 jobs:
   test:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,11 +15,11 @@ jobs:
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         with: { path: dist }
   deploy:
     needs: test
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }

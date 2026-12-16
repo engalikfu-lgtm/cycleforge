@@ -10,14 +10,102 @@
     "build": "node build.mjs",
     "test": "node tests/props.test.mjs && node tests/cycles.test.mjs && node tests/export.test.mjs && node tests/eqs.test.mjs && node tests/problems.test.mjs && node tests/tries.test.mjs",
     "test:ui": "npm run build && python3 tests/ui.test.py",
-    "crosscheck": "python3 tests/crosscheck.py"
+    "crosscheck": "python3 tests/crosscheck.py",
+    "app": "npm run build && electron .",
+    "pack": "npm run build && electron-builder --publish never"
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.1.0",
     "@fontsource/ibm-plex-sans": "^5.1.0",
     "@fontsource/source-serif-4": "^5.1.0",
+    "electron": "^45.8.0",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.25.0",
     "katex": "0.16.11"
+  },
+  "main": "electron/main.cjs",
+  "homepage": "https://engalikfu-lgtm.github.io/cycleforge/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/engalikfu-lgtm/cycleforge.git"
+  },
+  "build": {
+    "appId": "io.github.engalikfu-lgtm.cycleforge",
+    "productName": "CycleForge",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**",
+      "dist/cycleforge-offline.html",
+      "LICENSE"
+    ],
+    "electronLanguages": [
+      "en",
+      "en-US"
+    ],
+    "win": {
+      "icon": "electron/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "CycleForge-${version}-Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "CycleForge-${version}-Windows-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "CycleForge-${version}-Windows-Portable.${ext}"
+    },
+    "mac": {
+      "icon": "electron/icon.png",
+      "category": "public.app-category.education",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "CycleForge-${version}-macOS-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "electron/icon.png",
+      "category": "Education",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "CycleForge-${version}-Linux.${ext}"
+    }
   }
 }
