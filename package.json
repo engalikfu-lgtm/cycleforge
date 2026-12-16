@@ -1,0 +1,23 @@
+{
+  "name": "cycleforge",
+  "productName": "CycleForge",
+  "version": "3.1.0",
+  "description": "Eighteen interactive thermodynamic cycles with cutaway machines, design maps and an embedded equation solver.",
+  "author": "V (engalikfu-lgtm)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/props.test.mjs && node tests/cycles.test.mjs && node tests/export.test.mjs && node tests/eqs.test.mjs && node tests/problems.test.mjs && node tests/tries.test.mjs",
+    "test:ui": "npm run build && python3 tests/ui.test.py",
+    "crosscheck": "python3 tests/crosscheck.py"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.1.0",
+    "@fontsource/ibm-plex-sans": "^5.1.0",
+    "@fontsource/source-serif-4": "^5.1.0",
+    "esbuild": "^0.25.0",
+    "katex": "0.16.11"
+  }
+}
